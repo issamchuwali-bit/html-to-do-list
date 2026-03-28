@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+        <button id="logoutBtn">Logout</button>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tasks">Tasks</button>
+            <button class="tab-btn" data-tab="reports">Reports</button>
+        </div>
+        <div id="tasksTab" class="tab-content">
+            <form id="taskForm" autocomplete="off">
+                <input type="date" id="taskDate" required>
+                <input type="time" id="startTime" required>
+                <input type="time" id="endTime" required>
+                <input type="text" id="taskName" placeholder="Task name" required>
+                <button type="submit" id="submitBtn">Add Task</button>
+            </form>
+            <h2>Today's Tasks</h2>
+            <ul id="todayTasks"></ul>
+            <h2>All Tasks</h2>
+            <ul id="allTasks"></ul>
+        </div>
+        <div id="reportsTab" class="tab-content" style="display: none;">
+            <div class="report-filters">
+                <select id="weekSelect"></select>
+                <select id="monthSelect"></select>
+            </div>
+            <div class="report-stats">
+                <h3>Weekly Stats</h3>
+                <p>Total: <span id="weeklyTotal">0</span></p>
+                <p>Completed: <span id="weeklyCompleted">0</span></p>
+                <p>Pending: <span id="weeklyPending">0</span></p>
+                <p>Percentage: <span id="weeklyPercentage">0%</span></p>
+                <canvas id="weeklyChart"></canvas>
+            </div>
+            <div class="report-stats">
+                <h3>Monthly Stats</h3>
+                <p>Total: <span id="monthlyTotal">0</span></p>
+                <p>Completed: <span id="monthlyCompleted">0</span></p>
+                <p>Pending: <span id="monthlyPending">0</span></p>
+                <p>Percentage: <span id="monthlyPercentage">0%</span></p>
+                <canvas id="monthlyChart"></canvas>
+            </div>
+            <button id="exportBtn">Export to CSV</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="report.js"></script>
+</body>
+</html>
